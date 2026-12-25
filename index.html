@@ -1,0 +1,1282 @@
+<title>Alok Kumar — Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Dark mode portfolio page for Alok Kumar, 3rd-year B.Tech student and full-stack developer from Greater Noida. Features projects, skills, and contact sections with theme toggle.">
+
+<style>
+  /* Design tokens */
+  :root {
+    /* Layout */
+    --max-width: 720px;
+    --gap: 1.5rem;
+    --radius: 12px;
+
+    /* Light theme (default) */
+    --bg: #fafafa;
+    --bg-elevated: #ffffff;
+    --fg: #1a1a2e;
+    --fg-muted: #6b6b7b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --border: #e4e4e7;
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.06);
+
+    /* Typography */
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Type scale */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.5rem;
+    --text-2xl: 2rem;
+    --text-3xl: 3rem;
+    --text-4xl: 4rem;
+  }
+
+  /* Dark theme — prefers-color-scheme */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a0a0f;
+      --bg-elevated: #12121a;
+      --fg: #f4f4f5;
+      --fg-muted: #a1a1aa;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --border: #27272a;
+      --card-shadow: 0 2px 16px rgba(0,0,0,0.4);
+      color-scheme: dark;
+    }
+  }
+
+  /* Dark theme — explicit toggle */
+  :root[data-theme="dark"] {
+    --bg: #0a0a0f;
+    --bg-elevated: #12121a;
+    --fg: #f4f4f5;
+    --fg-muted: #a1a1aa;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --border: #27272a;
+    --card-shadow: 0 2px 16px rgba(0,0,0,0.4);
+    color-scheme: dark;
+  }
+
+  /* Light theme — explicit toggle */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #fafafa;
+      --bg-elevated: #ffffff;
+      --fg: #1a1a2e;
+      --fg-muted: #6b6b7b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e4e4e7;
+      --card-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #fafafa;
+    --bg-elevated: #ffffff;
+    --fg: #1a1a2e;
+    --fg-muted: #6b6b7b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --border: #e4e4e7;
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    color-scheme: light;
+  }
+
+  /* Reset & base */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--fg);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2rem;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+    margin: 0 0 0.5rem;
+  }
+  h1 { font-size: var(--text-4xl); letter-spacing: -0.02em; }
+  h2 { font-size: var(--text-2xl); }
+  h3 { font-size: var(--text-xl); }
+
+  p { margin: 0 0 1rem; max-width: 65ch; }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  a:hover { color: var(--accent-hover); }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--border);
+    padding: 0.125rem 0.375rem;
+    border-radius: 4px;
+  }
+  pre {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  pre code { background: none; padding: 0; }
+
+  /* Layout */
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .section {
+    padding-block: 3rem;
+  }
+
+  .section-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 1.5rem;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+  }
+
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    background: var(--bg);
+  }
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .theme-toggle svg { width: 18px; height: 18px; }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding-block: 2rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero .tagline {
+    font-size: var(--text-lg);
+    color: var(--fg-muted);
+    max-width: 50ch;
+    margin: 0 auto 2rem;
+  }
+
+  .hero .cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+  }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  .btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--fg);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+  }
+  @media (min-width: 640px) {
+    .about-grid { grid-template-columns: 1fr 2fr; align-items: start; }
+  }
+
+  .about-image {
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    overflow: hidden;
+  }
+
+  .about-text h2 { margin-bottom: 1rem; }
+  .about-text p { color: var(--fg-muted); margin-bottom: 1.5rem; }
+
+  .stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
+    margin-top: 0.25rem;
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+  }
+  @media (min-width: 768px) {
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .project-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    border-color: var(--accent);
+  }
+  .project-card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .project-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    margin: 0;
+  }
+  .project-links { display: flex; gap: 0.5rem; }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    font-size: var(--text-xs);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--fg-muted);
+    transition: all 0.2s ease;
+  }
+  .project-link:hover { color: var(--accent); border-color: var(--accent); background: var(--bg-elevated); }
+  .project-link svg { width: 14px; height: 14px; }
+
+  .project-description {
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag {
+    font-size: var(--text-xs);
+    padding: 0.25rem 0.625rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    color: var(--fg-muted);
+    transition: all 0.2s ease;
+  }
+  .project-card:hover .tag { border-color: var(--accent); color: var(--accent); }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--gap);
+  }
+
+  .skill-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .skill-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 1rem;
+    background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+  .skill-icon svg { width: 24px; height: 24px; }
+
+  .skill-name {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    margin: 0;
+  }
+
+  /* Contact */
+  .contact {
+    text-align: center;
+  }
+  .contact p { color: var(--fg-muted); margin-bottom: 2rem; }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--fg);
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .contact-link svg { width: 20px; height: 20px; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+  footer p { margin: 0; }
+
+  /* Modals */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(20px) scale(0.95);
+    transition: transform 0.3s ease;
+  }
+  .modal-overlay.active .modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-small {
+    max-width: 400px;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg-elevated);
+    z-index: 1;
+  }
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    margin: 0;
+  }
+  .modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--fg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .modal-close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--bg-elevated);
+  }
+  .modal-close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .modal-close svg { width: 20px; height: 20px; }
+
+  .modal-body {
+    padding: 1.5rem;
+  }
+
+  .modal-description {
+    color: var(--fg-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-section {
+    margin-bottom: 1.5rem;
+  }
+  .modal-section:last-child { margin-bottom: 0; }
+  .modal-section-title {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+    color: var(--fg);
+  }
+
+  .modal-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .modal-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  .modal-features li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .modal-tag {
+    font-size: var(--text-xs);
+    padding: 0.375rem 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    color: var(--fg-muted);
+    transition: all 0.2s ease;
+  }
+  .modal-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .modal-note {
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
+    line-height: 1.6;
+    margin: 0;
+    padding: 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="container">
+  <header>
+    <span class="logo">Alok Kumar</span>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <span class="theme-text">Dark</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Alok Kumar</h1>
+      <p class="tagline">3rd-Year B.Tech Student | Full-Stack Developer &amp; Java DSA Enthusiast</p>
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-title">About</div>
+      <div class="about-grid">
+        <div class="about-image" aria-hidden="true">AK</div>
+        <div class="about-text">
+          <h2>Hi, I'm Alok Kumar</h2>
+          <p>I'm a 3rd-year B.Tech student focused on building practical full-stack web applications and sharpening problem-solving skills through Data Structures &amp; Algorithms in Java.</p>
+          <p><strong>University:</strong> Dr. A.P.J. Abdul Kalam Technical University (AKTU)<br>
+          <strong>Location:</strong> Greater Noida, Uttar Pradesh, India</p>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-value">3</div>
+              <div class="stat-label">Projects Built</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">3rd Year</div>
+              <div class="stat-label">B.Tech Student</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">10+</div>
+              <div class="stat-label">Technologies</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-title">Projects</div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <header class="project-header">
+            <h3 class="project-title">CivicFix</h3>
+            <div class="project-links">
+              <a href="#" class="project-link" aria-label="View on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                Code
+              </a>
+              <a href="#" class="project-link" aria-label="Live demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Demo
+              </a>
+            </div>
+          </header>
+          <p class="project-description">A web-based civic issue reporting platform connecting citizens with local municipal authorities, designed with AI image classification and duplicate issue upvoting.</p>
+          <div class="project-tags">
+            <span class="tag">Full-Stack</span>
+            <span class="tag">AI/ML</span>
+            <span class="tag">Web Platform</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <header class="project-header">
+            <h3 class="project-title">Event Management System</h3>
+            <div class="project-links">
+              <a href="#" class="project-link" aria-label="View on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                Code
+              </a>
+              <a href="#" class="project-link" aria-label="Live demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Demo
+              </a>
+            </div>
+          </header>
+          <p class="project-description">A full-stack PHP and MySQL platform for managing events, registrations, and schedules with complete database architecture.</p>
+          <div class="project-tags">
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Full-Stack</span>
+            <span class="tag">Database Design</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <header class="project-header">
+            <h3 class="project-title">Backend API Server (CommBank Simulation)</h3>
+            <div class="project-links">
+              <a href="#" class="project-link" aria-label="View on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                Code
+              </a>
+              <a href="#" class="project-link" aria-label="API Documentation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                Docs
+              </a>
+            </div>
+          </header>
+          <p class="project-description">A backend server project built using Node.js, MongoDB Atlas, and Postman for API testing and simulation.</p>
+          <div class="project-tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">MongoDB Atlas</span>
+            <span class="tag">Postman</span>
+            <span class="tag">REST API</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-title">Skills</div>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="skill-name">Java</h3>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3 class="skill-name">DSA (Java)</h3>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 21 4 14 7 14"/><path d="M21 10V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6"/><path d="M19 21H9a2 2 0 0 1-2-2V6"/></svg>
+          </div>
+          <h3 class="skill-name">HTML/CSS/SCSS</h3>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3 class="skill-name">JavaScript</h3>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <h3 class="skill-name">Node.js</h3>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </div>
+          <h3 class="skill-name">PHP</h3>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <h3 class="skill-name">MySQL</h3>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <h3 class="skill-name">MongoDB Atlas</h3>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="skill-name">Git &amp; GitHub</h3>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          <h3 class="skill-name">Postman</h3>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M22 9H2"/><path d="M6.5 15H17.5"/></svg>
+          </div>
+          <h3 class="skill-name">Bootstrap</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-title">Contact</div>
+      <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out!</p>
+      <div class="contact-links">
+        <a href="mailto:kumaralok95051@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </a>
+        <a href="https://github.com/dashboard" class="contact-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/feed/" class="contact-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Alok Kumar. Built with care.</p>
+  </footer>
+
+  <!-- Project Modal -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal">
+      <header class="modal-header">
+        <h2 class="modal-title" id="projectModalTitle"></h2>
+        <button class="modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </header>
+      <div class="modal-body" id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Skill Modal -->
+  <div class="modal-overlay" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
+    <div class="modal modal-small">
+      <header class="modal-header">
+        <h2 class="modal-title" id="skillModalTitle"></h2>
+        <button class="modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </header>
+      <div class="modal-body" id="skillModalBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Theme toggle functionality
+  const toggle = document.getElementById('themeToggle');
+  const themeText = toggle.querySelector('.theme-text');
+  const sunIcon = toggle.querySelector('.sun-icon');
+  const moonIcon = toggle.querySelector('.moon-icon');
+
+  // Initialize theme from localStorage or system preference
+  function getInitialTheme() {
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+
+    if (theme === 'dark') {
+      themeText.textContent = 'Light';
+      sunIcon.style.display = 'none';
+      moonIcon.style.display = 'block';
+    } else {
+      themeText.textContent = 'Dark';
+      sunIcon.style.display = 'block';
+      moonIcon.style.display = 'none';
+    }
+  }
+
+  // Set initial theme
+  applyTheme(getInitialTheme());
+
+  // Toggle handler
+  toggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  // Listen for system theme changes
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Modal functionality
+  const projectModal = document.getElementById('projectModal');
+  const skillModal = document.getElementById('skillModal');
+  const projectModalBody = document.getElementById('projectModalBody');
+  const skillModalBody = document.getElementById('skillModalBody');
+  const projectModalTitle = document.getElementById('projectModalTitle');
+  const skillModalTitle = document.getElementById('skillModalTitle');
+
+  // Project data for modals
+  const projectData = {
+    'CivicFix': {
+      title: 'CivicFix',
+      description: 'A web-based civic issue reporting platform connecting citizens with local municipal authorities. The platform empowers residents to report infrastructure issues like potholes, broken streetlights, and water leaks directly to the relevant departments, with AI-powered image classification to categorize issues automatically and a duplicate detection system that lets users upvote existing reports instead of creating new ones.',
+      features: [
+        'AI-powered image classification for automatic issue categorization',
+        'Duplicate issue detection with upvoting mechanism',
+        'Real-time status tracking for reported issues',
+        'Role-based access for citizens, municipal staff, and admins',
+        'Geolocation-based issue mapping and routing',
+        'Email/SMS notifications for status updates'
+      ],
+      techStack: ['React', 'Node.js', 'Express', 'MongoDB Atlas', 'TensorFlow.js', 'Mapbox', 'JWT Auth'],
+      github: '#',
+      demo: '#'
+    },
+    'Event Management System': {
+      title: 'Event Management System',
+      description: 'A comprehensive full-stack platform built with PHP and MySQL for managing events, registrations, and schedules. The system includes a complete database architecture with normalized tables for events, users, registrations, venues, and schedules. Features include event creation with capacity management, automated registration confirmations, waitlist handling, and an admin dashboard for analytics.',
+      features: [
+        'Complete CRUD operations for events, venues, and schedules',
+        'User registration with email confirmation and waitlist management',
+        'Admin dashboard with real-time registration analytics',
+        'Role-based access control (Admin, Organizer, Attendee)',
+        'Automated email notifications for confirmations and reminders',
+        'Responsive design for mobile and desktop access'
+      ],
+      techStack: ['PHP', 'MySQL', 'Bootstrap', 'JavaScript', 'PDO', 'PHPMailer'],
+      github: '#',
+      demo: '#'
+    },
+    'Backend API Server (CommBank Simulation)': {
+      title: 'Backend API Server (CommBank Simulation)',
+      description: 'A robust backend server simulating core banking operations, built with Node.js and MongoDB Atlas. The API provides RESTful endpoints for account management, transactions, transfers, and user authentication. Designed with security best practices including JWT authentication, input validation, rate limiting, and comprehensive error handling. Tested and documented using Postman collections.',
+      features: [
+        'User authentication with JWT tokens and refresh mechanism',
+        'Account creation, balance inquiry, and account statements',
+        'Fund transfers with validation and transaction history',
+        'Input sanitization and validation middleware',
+        'Rate limiting and API security headers',
+        'Comprehensive Postman collection for testing and documentation'
+      ],
+      techStack: ['Node.js', 'Express', 'MongoDB Atlas', 'Mongoose', 'JWT', 'Postman', 'Joi Validation'],
+      github: '#',
+      demo: '#'
+    }
+  };
+
+  // Skill data for modals
+  const skillData = {
+    'Java': {
+      title: 'Java',
+      technologies: ['Java 17/21', 'Spring Boot', 'Maven/Gradle', 'JUnit', 'JDBC', 'Multithreading'],
+      note: 'Core language for DSA practice and backend development. Used extensively in university coursework for OOP concepts, data structures, and algorithm implementation. Applied in CommBank Simulation for backend logic.'
+    },
+    'DSA (Java)': {
+      title: 'DSA (Java)',
+      technologies: ['Arrays & Strings', 'Linked Lists', 'Trees & Graphs', 'Dynamic Programming', 'Sorting & Searching', 'Heaps & HashMaps'],
+      note: 'Daily practice on LeetCode/Codeforces using Java. Focus on problem-solving patterns: sliding window, two pointers, binary search, graph traversal (BFS/DFS), and DP optimization. Essential for technical interviews and competitive programming.'
+    },
+    'HTML/CSS/SCSS': {
+      title: 'HTML/CSS/SCSS',
+      technologies: ['Semantic HTML5', 'CSS Grid/Flexbox', 'CSS Variables', 'SCSS Mixins/Functions', 'Responsive Design', 'Animations & Transitions'],
+      note: 'Foundation for all frontend work. Built this portfolio using modern CSS with custom properties for theming, fluid typography, and smooth dark/light transitions. Applied in CivicFix and Event Management System for responsive UIs.'
+    },
+    'JavaScript': {
+      title: 'JavaScript',
+      technologies: ['ES6+', 'Async/Await', 'Fetch API', 'DOM Manipulation', 'Modules', 'Event Delegation'],
+      note: 'Primary language for frontend interactivity and Node.js backend. Used for theme toggle, modal system, smooth scrolling, and API integration in CivicFix. Comfortable with modern patterns like destructuring, optional chaining, and dynamic imports.'
+    },
+    'Node.js': {
+      title: 'Node.js',
+      technologies: ['Express.js', 'Middleware', 'REST APIs', 'Mongoose ODM', 'JWT Auth', 'Environment Config'],
+      note: 'Backend runtime for CommBank Simulation API and CivicFix server. Built RESTful services with Express, connected to MongoDB Atlas via Mongoose. Implemented authentication, validation, error handling, and rate limiting middleware.'
+    },
+    'PHP': {
+      title: 'PHP',
+      technologies: ['PHP 8+', 'PDO', 'Composer', 'MVC Pattern', 'Session Management', 'Security Practices'],
+      note: 'Primary backend for Event Management System. Implemented MVC architecture with custom router, PDO for secure database queries, and prepared statements. Built authentication, CSRF protection, and input sanitization from scratch.'
+    },
+    'MySQL': {
+      title: 'MySQL',
+      technologies: ['Normalization (3NF)', 'Indexes & Joins', 'Triggers & Views', 'Stored Procedures', 'Transactions', 'Query Optimization'],
+      note: 'Database for Event Management System. Designed normalized schema with 8+ tables for events, users, registrations, venues, and schedules. Used foreign keys, indexes, and transactions for data integrity. Wrote complex queries for analytics dashboard.'
+    },
+    'MongoDB Atlas': {
+      title: 'MongoDB Atlas',
+      technologies: ['Collections & Documents', 'Aggregation Pipeline', 'Indexes', 'Data Modeling', 'Atlas Search', 'Backup & Monitoring'],
+      note: 'Cloud database for CommBank Simulation and CivicFix. Designed flexible document schemas for accounts, transactions, and users. Used aggregation for transaction analytics and Atlas Search for issue categorization in CivicFix.'
+    },
+    'Git & GitHub': {
+      title: 'Git & GitHub',
+      technologies: ['Branching Strategy', 'Pull Requests', 'GitHub Actions', 'Issue Tracking', 'Semantic Commits', 'Rebase & Merge'],
+      note: 'Version control for all projects. Use feature branching, conventional commits, and PR reviews. Configured GitHub Actions for CI/CD in CivicFix (lint, test, deploy). Manage project boards and issues for task tracking.'
+    },
+    'Postman': {
+      title: 'Postman',
+      technologies: ['Collections', 'Environment Variables', 'Pre-request Scripts', 'Test Scripts', 'Mock Servers', 'API Documentation'],
+      note: 'API development and testing for CommBank Simulation. Built comprehensive collection with authenticated requests, pre-request scripts for token refresh, and test scripts for response validation. Generated public API documentation.'
+    },
+    'Bootstrap': {
+      title: 'Bootstrap',
+      technologies: ['Grid System', 'Components', 'Utilities', 'Customization', 'SCSS Variables', 'Responsive Breakpoints'],
+      note: 'UI framework for Event Management System admin dashboard and CivicFix rapid prototyping. Leveraged grid system for responsive layouts, components for forms/modals/tables, and utility classes for spacing. Customized via SCSS variables for branding.'
+    }
+  };
+
+  // Open project modal
+  function openProjectModal(projectName) {
+    const data = projectData[projectName];
+    if (!data) return;
+
+    projectModalTitle.textContent = data.title;
+
+    const tagsHtml = data.techStack.map(tech => `<span class="modal-tag">${tech}</span>`).join('');
+    const featuresHtml = data.features.map(f => `<li>${f}</li>`).join('');
+
+    projectModalBody.innerHTML = `
+      <p class="modal-description">${data.description}</p>
+
+      <div class="modal-section">
+        <h3 class="modal-section-title">Key Features</h3>
+        <ul class="modal-features">${featuresHtml}</ul>
+      </div>
+
+      <div class="modal-section">
+        <h3 class="modal-section-title">Tech Stack</h3>
+        <div class="modal-tags">${tagsHtml}</div>
+      </div>
+
+      <div class="modal-actions">
+        <a href="${data.github}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="${data.demo}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Live Demo
+        </a>
+      </div>
+    `;
+
+    projectModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    // Focus trap
+    const closeBtn = projectModal.querySelector('.modal-close');
+    closeBtn.focus();
+  }
+
+  // Open skill modal
+  function openSkillModal(skillName) {
+    const data = skillData[skillName];
+    if (!data) return;
+
+    skillModalTitle.textContent = data.title;
+
+    const techHtml = data.technologies.map(tech => `<span class="modal-tag">${tech}</span>`).join('');
+
+    skillModalBody.innerHTML = `
+      <div class="modal-section">
+        <h3 class="modal-section-title">Technologies & Tools</h3>
+        <div class="modal-tags">${techHtml}</div>
+      </div>
+
+      <div class="modal-section">
+        <h3 class="modal-section-title">How I Use It</h3>
+        <p class="modal-note">${data.note}</p>
+      </div>
+    `;
+
+    skillModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    // Focus trap
+    const closeBtn = skillModal.querySelector('.modal-close');
+    closeBtn.focus();
+  }
+
+  // Close modal
+  function closeModal(modal) {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Event listeners for project cards
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      // Don't open modal if clicking on links
+      if (e.target.closest('.project-link')) return;
+
+      const title = card.querySelector('.project-title').textContent;
+      openProjectModal(title);
+    });
+
+    // Keyboard support
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const title = card.querySelector('.project-title').textContent;
+        openProjectModal(title);
+      }
+    });
+
+    // Make focusable
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `View details for ${card.querySelector('.project-title').textContent}`);
+  });
+
+  // Event listeners for skill cards
+  document.querySelectorAll('.skill-card').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      const title = card.querySelector('.skill-name').textContent;
+      openSkillModal(title);
+    });
+
+    // Keyboard support
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const title = card.querySelector('.skill-name').textContent;
+        openSkillModal(title);
+      }
+    });
+
+    // Make focusable
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `View details for ${card.querySelector('.skill-name').textContent}`);
+  });
+
+  // Close buttons
+  document.querySelectorAll('.modal-close').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const modal = btn.closest('.modal-overlay');
+      closeModal(modal);
+    });
+  });
+
+  // Close on backdrop click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        closeModal(overlay);
+      }
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+        closeModal(modal);
+      });
+    }
+  });
+
+  // Focus trap for modals
+  function trapFocus(modal) {
+    const focusableElements = modal.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    modal.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
+      }
+    });
+  }
+
+  // Apply focus trap when modals open
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+        const modal = mutation.target;
+        if (modal.classList.contains('active')) {
+          trapFocus(modal);
+        }
+      }
+    });
+  });
+
+  observer.observe(projectModal, { attributes: true });
+  observer.observe(skillModal, { attributes: true });
+</script>
